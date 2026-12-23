@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a call with Islombek</title>
+<meta name="claude:search" content="Application page for booking a call about Meta and Google ads. The visitor fills in contact and business details, then picks a day and time from a calendar and sends the request. Dark page with a two-column card, blue and coral accents, in Uzbek, Russian and English. Also a lead form or booking page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#08090d;--panel:#14161e;--line:#3a4054;--ink:#f6f7fb;--soft:#b4b9c9;--sky:#8fabff;--coral:#ff7657}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.in{max-width:1080px;margin:auto;padding-inline:max(4vw,16px)}
+.btn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;width:100%;min-height:58px;padding:10px 22px;border-radius:99px;border:1px solid var(--coral);background:var(--coral);color:#08090d;font-weight:700;font-size:18px;text-decoration:none}
+.btn:hover{background:var(--ink);border-color:var(--ink)}.btn[disabled]{background:#2b2f3d;border-color:#2b2f3d;color:#a2a9bd;cursor:not-allowed}
+.ghost{background:none;color:var(--ink);border-color:#596079}.ghost:hover{color:#08090d}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{border-bottom:1px solid #2b2f3d}
+header .in{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px}
+header a{color:var(--ink);text-decoration:none;font-weight:700;font-size:18px;padding:10px 0}
+.lang{display:flex;border:1px solid #596079;border-radius:99px;padding:2px}
+.lang button{min-width:40px;height:40px;border:0;border-radius:99px;background:none;color:var(--soft);font-weight:700;font-size:14px}
+.lang button[aria-pressed=true]{background:var(--ink);color:#08090d}
+.top{text-align:center;padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,48px)}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;letter-spacing:-.03em;max-width:17ch;margin:auto;text-wrap:balance}
+.faces{display:flex;justify-content:center;margin-top:26px}
+.faces img{width:54px;height:54px;border-radius:50%;border:3px solid var(--bg);margin-left:-12px;background:#fff}.faces img:first-child{margin-left:0}
+.faces+p{color:var(--soft);margin-top:12px}.faces+p b{color:var(--ink)}
+</style>
+<header><div class="in"><a href="../">Islombek Qahhorov</a>
+  <div class="lang" role="group" aria-label="Language"><button id="lang-uz" lang="uz" aria-label="O‘zbekcha">UZ</button><button id="lang-ru" lang="ru" aria-label="Русский">RU</button><button id="lang-en" lang="en" aria-label="English">EN</button></div>
+</div></header>
+<main>
+<div class="in top">
+  <h1 data-t="h">Let’s talk about your Meta and Google ads</h1>
+  <div class="faces" aria-hidden="true"><img src="../logos/jasur-edu.jpg" alt=""><img src="../logos/diafree.jpg" alt=""><img src="../logos/otqop.jpg" alt=""><img src="../logos/tilla.jpg" alt=""><img src="../logos/tehnikoff.jpg" alt=""><img src="../logos/club-travel.jpg" alt=""><img src="../logos/chudo-chado.jpg" alt=""><img src="../logos/gafurov.jpg" alt=""></div>
+  <p data-t="p">47,000+ leads and direct messages for clients</p>
+</div>
+
+<style>
+.card{background:var(--panel);border-radius:28px;overflow:hidden;margin-bottom:clamp(48px,7vw,88px)}
+.steps{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;margin:0;padding:18px;list-style:none;border-bottom:1px solid #2b2f3d;color:var(--soft)}
+.steps li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#596079;margin-right:9px}
+.steps .on{color:var(--ink);font-weight:700}.steps .on::before{background:var(--coral)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.two>*{padding:clamp(22px,4vw,40px)}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.02em}
+.two p{color:var(--soft);margin-top:8px}
+form label{display:flex;justify-content:space-between;gap:10px;font-weight:500;margin:20px 0 8px}
+form input:not([type=range]),select{width:100%;min-height:52px;padding:12px 15px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+::placeholder{color:#8a91a6}
+input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--coral)}
+.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin-bottom:24px}
+.err{color:#ff9d86!important;min-height:1.5em}.err:empty{display:none}
+.cal{position:relative;border-left:1px solid #2b2f3d}
+.mon{display:flex;align-items:center;justify-content:space-between;margin:22px 0 12px;font-weight:700;font-size:18px}
+.mon button{width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;font-size:20px}.mon button[disabled]{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.grid span{color:var(--soft);font-size:14px}
+.grid button{aspect-ratio:1;min-height:40px;width:100%;padding:0;border:0;border-radius:12px;background:#262a37;font-weight:500}
+.grid button[disabled]{background:none;color:#6f768a;cursor:default}
+.grid button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#08090d;font-weight:700}
+.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.times button{min-height:46px;border:1px solid var(--line);border-radius:12px;background:none}
+.cal h3{margin-top:24px;font-size:17px}
+.cal .btn{margin-top:24px}
+.lock .body{opacity:.22;pointer-events:none}
+.hint{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:min(280px,80%);padding:18px;border-radius:16px;background:var(--ink);color:#08090d;text-align:center;font-weight:500}
+.cal:not(.lock) .hint{display:none}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.cal{border-left:0;border-top:1px solid #2b2f3d}.cal.lock{display:none}}
+#done{text-align:center;max-width:560px;margin:auto;padding:clamp(32px,6vw,64px) 22px}#done:focus{outline:none}
+#done svg{display:block;margin:0 auto 22px}#done h2{font-size:clamp(28px,4vw,38px)}
+#done p{color:var(--soft);font-size:18px;margin-top:12px}#when{color:var(--ink)!important;font-weight:700}
+#done hr{border:0;border-top:1px solid #343a4c;margin:28px 0}#done .btn{margin-top:12px}#done .btn span{white-space:nowrap}
+footer{border-top:1px solid #2b2f3d;color:var(--soft);padding-block:26px}footer a{color:var(--ink)}
+</style>
+<div class="in"><div class="card">
+  <ol class="steps" id="steps"><li class="on" data-t="s1">Your details</li><li data-t="s2">Pick a time</li></ol>
+  <div class="two" id="flow">
+    <form id="f" novalidate>
+      <h2 data-t="a">Book a call</h2><p data-t="b">Fill this in, then choose a time that suits you.</p>
+      <label for="who" data-t="f1">Your name</label><input id="who" autocomplete="name">
+      <label for="phone" data-t="f2">Phone number</label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67">
+      <label for="biz" data-t="f3">What do you sell?</label><input id="biz">
+      <label for="chan" data-t="f4">Which ads do you need?</label><select id="chan"><option value="0" data-t="o0">Meta and Google</option><option value="1" data-t="o1">Meta ads</option><option value="2" data-t="o2">Google ads</option><option value="3" data-t="o3">Not sure yet</option></select>
+      <label for="budget"><span data-t="f5">Monthly ad budget</span><output id="budget-o"></output></label><input type="range" id="budget" min="0" max="3000" step="100" value="500">
+      <div class="ends" aria-hidden="true"><span>$0</span><span data-t="e1">$1,000</span><span data-t="e2">$2,000</span><span data-t="e3">$3,000+</span></div>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="next" data-t="n">Continue</button>
+    </form>
+    <section class="cal lock" id="cal" tabindex="-1">
+      <div class="body" id="body" inert>
+        <h2 data-t="c">When should I call you?</h2><p data-t="tz">Times are in Tashkent (UTC+5).</p>
+        <div class="mon"><button id="prev" type="button" aria-label="Previous month">‹</button><span id="mname" aria-live="polite"></span><button id="nextm" type="button" aria-label="Next month">›</button></div>
+        <div class="grid" id="grid"></div>
+        <div id="slots" hidden><h3 id="dname"></h3><div class="times" id="times"></div></div>
+        <button class="btn" id="send" type="button" disabled data-t="g">Send request</button>
+        <a class="btn" id="tg" target="_blank" rel="noopener" hidden data-t="k">Send in Telegram</a>
+        <p id="stat" role="status"></p>
+      </div>
+      <div class="hint" data-t="lk">Fill in your details first, then choose a time.</div>
+    </section>
+  </div>
+  <div id="done" tabindex="-1" hidden>
+    <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#ff7657"/><path d="m24 39 10 10 19-21" fill="none" stroke="#08090d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 data-t="d">Request sent</h2><p id="when"></p><p id="back"></p><hr>
+    <p data-t="w">Don’t want to wait? Call me or write in Telegram.</p>
+    <a class="btn" href="tel:+998996336585"><b data-t="cl">Call</b><span>+998 99 633 65 85</span></a>
+    <a class="btn ghost" href="https://t.me/islombekqahhor" target="_blank" rel="noopener" data-t="wt">Write in Telegram</a>
+  </div>
+</div></div>
+</main>
+<footer><div class="in"><a href="../" data-t="bk">Back to the website</a></div></footer>
+<script>
+{
+const TELEGRAM="islombekqahhor";
+/* Lead receiver address. While it is empty, the last button opens Telegram with the message ready. */
+const LEAD_URL = "https://bmkyfzcdmxcjbuzuatqi.supabase.co/functions/v1/site-lead";
+/* Call times shown to visitors (Tashkent time) and closed weekdays: 0 = Sunday */
+const HOURS=["10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"], CLOSED=[0], DAYS_AHEAD=30;
+
+const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),els=[...document.querySelectorAll('[data-t]')],en={};els.forEach(e=>en[e.dataset.t]=e.textContent);
+const D={en,
+uz:{h:"Meta va Google reklamangiz haqida gaplashamiz",p:"Mijozlarga 47 000+ lid va direct yozishma",s1:"Ma’lumotlaringiz",s2:"Vaqtni tanlash",a:"Qo‘ng‘iroqqa yozilish",b:"Ma’lumotlaringizni yozing, keyin o‘zingizga qulay vaqtni tanlang.",f1:"Ismingiz",f2:"Telefon raqamingiz",f3:"Nima sotasiz?",f4:"Qaysi reklama kerak?",f5:"Oylik reklama budjeti",o0:"Meta va Google",o1:"Meta reklama",o2:"Google reklama",o3:"Hali bilmayman",e1:"$1 000",e2:"$2 000",e3:"$3 000+",n:"Davom etish",c:"Qachon qo‘ng‘iroq qilay?",tz:"Vaqtlar Toshkent bo‘yicha.",g:"Ariza yuborish",k:"Telegramga yuborish",lk:"Avval ma’lumotlaringizni yozing, keyin vaqtni tanlang.",d:"Ariza yuborildi",w:"Kutishni xohlamaysizmi? Menga qo‘ng‘iroq qiling yoki Telegramda yozing.",cl:"Qo‘ng‘iroq qilish",wt:"Telegramda yozish",bk:"Saytga qaytish"},
+ru:{h:"Поговорим о вашей рекламе в Meta и Google",p:"47 000+ заявок и сообщений в директ для клиентов",s1:"Ваши данные",s2:"Выбор времени",a:"Запись на звонок",b:"Заполните данные, затем выберите удобное время.",f1:"Ваше имя",f2:"Номер телефона",f3:"Что вы продаёте?",f4:"Какая реклама нужна?",f5:"Рекламный бюджет в месяц",o0:"Meta и Google",o1:"Реклама в Meta",o2:"Реклама в Google",o3:"Пока не знаю",e1:"$1 000",e2:"$2 000",e3:"$3 000+",n:"Продолжить",c:"Когда вам позвонить?",tz:"Время указано по Ташкенту (UTC+5).",g:"Отправить заявку",k:"Отправить в Telegram",lk:"Сначала заполните данные, затем выберите время.",d:"Заявка отправлена",w:"Не хотите ждать? Позвоните мне или напишите в Telegram.",cl:"Позвонить",wt:"Написать в Telegram",bk:"Вернуться на сайт"}};
+const J={
+en:{mo:"January February March April May June July August September October November December".split(" "),wd:"Mon Tue Wed Thu Fri Sat Sun".split(" "),day:(d,m)=>`${d} ${J.en.mo[m]}`,name:"Please write your name.",ph:"Please check your phone number.",go:"Sending…",fail:"It didn’t go through. Please send it in Telegram.",back:n=>`I’ll confirm the time on ${n}.`,mon:" a month",msg:"Hi Islombek! I’d like to book a call."},
+uz:{mo:"yanvar fevral mart aprel may iyun iyul avgust sentyabr oktyabr noyabr dekabr".split(" "),wd:"Du Se Ch Pa Ju Sh Ya".split(" "),day:(d,m)=>`${d}-${J.uz.mo[m]}`,name:"Ismingizni yozing.",ph:"Telefon raqamingizni tekshiring.",go:"Yuborilmoqda…",fail:"Yuborilmadi. Iltimos, Telegram orqali yuboring.",back:n=>`${n} raqami orqali bog‘lanib, vaqtni tasdiqlayman.`,mon:" oyiga",msg:"Salom, Islombek! Qo‘ng‘iroqqa yozilmoqchiman."},
+ru:{mo:"январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split(" "),ge:"января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "),wd:"Пн Вт Ср Чт Пт Сб Вс".split(" "),day:(d,m)=>`${d} ${J.ru.ge[m]}`,name:"Напишите ваше имя.",ph:"Проверьте номер телефона.",go:"Отправляю…",fail:"Не отправилось. Пожалуйста, отправьте в Telegram.",back:n=>`Свяжусь с вами по номеру ${n} и подтвержу время.`,mon:" в месяц",msg:"Здравствуйте, Исломбек! Хочу записаться на звонок."}};
+let lang='en',date=null,time='',failed=false,open=false;
+/* Dates are whole Tashkent days kept as UTC midnights */
+const [ty,tm,td]=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+const DAY=864e5,today=Date.UTC(ty,tm-1,td),last=today+DAYS_AHEAD*DAY;let view=[ty,tm-1];
+const free=x=>x>today&&x<=last&&!CLOSED.includes(new Date(x).getUTCDay());
+const nice=(x,l)=>{const d=new Date(x);return J[l].day(d.getUTCDate(),d.getUTCMonth())};
+const money=()=>{const n=+$('budget').value,t=n.toLocaleString('en-US');return '$'+(lang==='en'?t:t.replace(',','\u00a0'))+(n>=3000?'+':'')};
+const ads=()=>$('chan').selectedOptions[0].textContent+', '+money()+J[lang].mon;
+
+const draw=()=>{const t=J[lang],[y,m]=view,first=Date.UTC(y,m,1),pad=(new Date(first).getUTCDay()+6)%7,n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  const cap=t.mo[m][0].toUpperCase()+t.mo[m].slice(1);$('mname').textContent=cap+' '+y;
+  $('prev').disabled=first<=today;$('nextm').disabled=Date.UTC(y,m+1,1)>last;
+  $('grid').innerHTML=t.wd.map(w=>`<span>${w}</span>`).join('')+'<i></i>'.repeat(pad)+Array.from({length:n},(_,i)=>{const x=first+i*DAY;return `<button type="button" data-x="${x}" aria-pressed="${x===date}" ${free(x)?'':'disabled'} aria-label="${t.day(i+1,m)}">${i+1}</button>`}).join('');
+  $('slots').hidden=!date;if(date)$('dname').textContent=nice(date,lang);
+  $('times').innerHTML=HOURS.map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===time}">${h}</button>`).join('');
+  $('budget-o').textContent=money();
+  const ready=open&&!!date&&!!time,tgOn=!LEAD_URL||failed;
+  $('send').hidden=!LEAD_URL&&ready;if(!busy)$('send').disabled=!ready;$('tg').hidden=!(ready&&tgOn);
+  if(ready)$('tg').href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent([t.msg,v('who')+', '+v('phone'),v('biz'),ads(),nice(date,lang)+', '+time].filter(Boolean).join('\n'))};
+let busy=false;
+$('grid').onclick=e=>{const b=e.target.closest('[data-x]');if(b&&!b.disabled){date=+b.dataset.x;time='';draw();$('grid').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});$('slots').scrollIntoView({block:'nearest',behavior:'smooth'})}};
+$('times').onclick=e=>{const b=e.target.closest('[data-h]');if(b){time=b.dataset.h;draw();$('times').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}};
+const move=k=>{const d=new Date(Date.UTC(view[0],view[1]+k,1));view=[d.getUTCFullYear(),d.getUTCMonth()];draw()};
+$('prev').onclick=()=>move(-1);$('nextm').onclick=()=>move(1);
+const check=()=>!v('who')?['who','name']:v('phone').replace(/\D/g,'').length<9?['phone','ph']:null;
+const step=on=>{open=on;$('cal').classList.toggle('lock',!on);$('body').inert=!on;[...$('steps').children].forEach((l,i)=>l.classList.toggle('on',on?i===1:i===0));draw()};
+$('f').addEventListener('submit',e=>{e.preventDefault();const bad=check();$('err').textContent=bad?J[lang][bad[1]]:'';if(bad){step(false);$(bad[0]).focus();return}
+  step(true);$('cal').focus({preventScroll:true});if(innerWidth<=760)$('cal').scrollIntoView({behavior:'smooth'})});
+$('f').addEventListener('input',()=>{$('err').textContent='';if(open&&check())step(false);else draw()});
+$('send').onclick=async()=>{const t=J[lang];if(check()||!date||!time||busy)return;busy=true;$('send').disabled=true;$('stat').textContent=t.go;
+  const wd=["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"][new Date(date).getUTCDay()];
+  try{const q=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('who'),phone:v('phone'),business:v('biz'),ads:ads(),goal:'qo‘ng‘iroqqa yozildi\nVaqt: '+nice(date,'uz')+', '+wd+', '+time+' (Toshkent)',lang,website:v('website')})});
+    if(!q.ok)throw 0;failed=false;$('stat').textContent='';$('flow').hidden=true;$('steps').hidden=true;$('done').hidden=false;finish();$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})}
+  catch{failed=true;$('stat').textContent=J[lang].fail}
+  busy=false;draw()};
+const finish=()=>{$('when').textContent=date?nice(date,lang)+', '+time:'';$('back').textContent=J[lang].back(v('phone'))};
+const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=D[l][e.dataset.t]??en[e.dataset.t]);for(const x in D)$('lang-'+x).setAttribute('aria-pressed',x===l);$('err').textContent='';$('stat').textContent='';draw();finish();try{localStorage.setItem('lang',l)}catch{}};
+for(const x in D)$('lang-'+x).onclick=()=>setLang(x);
+let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch{}
+setLang(D[saved]?saved:'en');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
