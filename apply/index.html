@@ -68,6 +68,7 @@ input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--coral)}
 .grid button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#08090d;font-weight:700}
 .times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
 .times button{min-height:46px;border:1px solid var(--line);border-radius:12px;background:none}
+.times button:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
 .cal h3{margin-top:24px;font-size:17px}
 .cal .btn{margin-top:24px}
 .lock .body{opacity:.22;pointer-events:none}
@@ -139,7 +140,9 @@ let lang='en',date=null,time='',failed=false,open=false;
 /* Dates are whole Tashkent days kept as UTC midnights */
 const [ty,tm,td]=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
 const DAY=864e5,today=Date.UTC(ty,tm-1,td),last=today+DAYS_AHEAD*DAY;let view=[ty,tm-1];
-const free=x=>x>today&&x<=last&&!CLOSED.includes(new Date(x).getUTCDay());
+/* Hours already busy in the calendar, like 2026-12-31T18:00 */
+let taken=new Set();const slot=(x,h)=>new Date(x).toISOString().slice(0,10)+'T'+h;
+const free=x=>x>today&&x<=last&&!CLOSED.includes(new Date(x).getUTCDay())&&HOURS.some(h=>!taken.has(slot(x,h)));
 const nice=(x,l)=>{const d=new Date(x);return J[l].day(d.getUTCDate(),d.getUTCMonth())};
 const money=()=>{const n=+$('budget').value,t=n.toLocaleString('en-US');return '$'+(lang==='en'?t:t.replace(',','\u00a0'))+(n>=3000?'+':'')};
 const ads=()=>$('chan').selectedOptions[0].textContent+', '+money()+J[lang].mon;
@@ -149,25 +152,27 @@ const draw=()=>{const t=J[lang],[y,m]=view,first=Date.UTC(y,m,1),pad=(new Date(f
   $('prev').disabled=first<=today;$('nextm').disabled=Date.UTC(y,m+1,1)>last;
   $('grid').innerHTML=t.wd.map(w=>`<span>${w}</span>`).join('')+'<i></i>'.repeat(pad)+Array.from({length:n},(_,i)=>{const x=first+i*DAY;return `<button type="button" data-x="${x}" aria-pressed="${x===date}" ${free(x)?'':'disabled'} aria-label="${t.day(i+1,m)}">${i+1}</button>`}).join('');
   $('slots').hidden=!date;if(date)$('dname').textContent=nice(date,lang);
-  $('times').innerHTML=HOURS.map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===time}">${h}</button>`).join('');
+  $('times').innerHTML=HOURS.map(h=>`<button type="button" data-h="${h}" aria-pressed="${h===time}" ${date&&taken.has(slot(date,h))?'disabled':''}>${h}</button>`).join('');
   $('budget-o').textContent=money();
   const ready=open&&!!date&&!!time,tgOn=!LEAD_URL||failed;
   $('send').hidden=!LEAD_URL&&ready;if(!busy)$('send').disabled=!ready;$('tg').hidden=!(ready&&tgOn);
   if(ready)$('tg').href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent([t.msg,v('who')+', '+v('phone'),v('biz'),ads(),nice(date,lang)+', '+time].filter(Boolean).join('\n'))};
 let busy=false,meet='',bot='';
+const load=async()=>{if(!LEAD_URL||busy)return;try{const q=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"list":true}'}),a=await q.json();if(!q.ok||!Array.isArray(a.taken)||busy)return;
+  taken=new Set(a.taken);if(date&&time&&taken.has(slot(date,time))){time='';$('stat').textContent=J[lang].busy}if(date&&!free(date)){date=null;time=''}draw()}catch{}};
 $('grid').onclick=e=>{const b=e.target.closest('[data-x]');if(b&&!b.disabled){date=+b.dataset.x;time='';draw();$('grid').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});$('slots').scrollIntoView({block:'nearest',behavior:'smooth'})}};
-$('times').onclick=e=>{const b=e.target.closest('[data-h]');if(b){time=b.dataset.h;draw();$('times').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}};
+$('times').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&!b.disabled){time=b.dataset.h;draw();$('times').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}};
 const move=k=>{const d=new Date(Date.UTC(view[0],view[1]+k,1));view=[d.getUTCFullYear(),d.getUTCMonth()];draw()};
 $('prev').onclick=()=>move(-1);$('nextm').onclick=()=>move(1);
 const check=()=>!v('who')?['who','name']:v('phone').replace(/\D/g,'').length<9?['phone','ph']:null;
 const step=on=>{open=on;$('cal').classList.toggle('lock',!on);$('body').inert=!on;[...$('steps').children].forEach((l,i)=>l.classList.toggle('on',on?i===1:i===0));draw()};
 $('f').addEventListener('submit',e=>{e.preventDefault();const bad=check();$('err').textContent=bad?J[lang][bad[1]]:'';if(bad){step(false);$(bad[0]).focus();return}
-  step(true);$('cal').focus({preventScroll:true});if(innerWidth<=760)$('cal').scrollIntoView({behavior:'smooth'})});
+  step(true);load();$('cal').focus({preventScroll:true});if(innerWidth<=760)$('cal').scrollIntoView({behavior:'smooth'})});
 $('f').addEventListener('input',()=>{$('err').textContent='';if(open&&check())step(false);else draw()});
 $('send').onclick=async()=>{const t=J[lang];if(check()||!date||!time||busy)return;busy=true;$('send').disabled=true;$('stat').textContent=t.go;
   const wd=["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"][new Date(date).getUTCDay()];
   try{const q=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('who'),phone:v('phone'),business:v('biz'),ads:ads(),goal:'bepul audit (Google Meet)\nVaqt: '+nice(date,'uz')+', '+wd+', '+time+' (Toshkent)',lang,website:v('website'),start:new Date(date).toISOString().slice(0,10)+'T'+time+':00+05:00'})});
-    if(q.status===409){time='';busy=false;draw();$('stat').textContent=J[lang].busy;return}
+    if(q.status===409){taken.add(slot(date,time));time='';busy=false;draw();$('stat').textContent=J[lang].busy;return}
     if(!q.ok)throw 0;const a=await q.json().catch(()=>({}));meet=/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(a.meet||'')?a.meet:'';bot=/^\w+$/.test(a.bot||'')?a.bot:'';failed=false;$('stat').textContent='';$('flow').hidden=true;$('steps').hidden=true;$('done').hidden=false;finish();$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})}
   catch{failed=true;$('stat').textContent=J[lang].fail}
   busy=false;draw()};
@@ -176,7 +181,7 @@ const finish=()=>{$('when').textContent=date?nice(date,lang)+', '+time:'';$('bac
 const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=D[l][e.dataset.t]??en[e.dataset.t]);for(const x in D)$('lang-'+x).setAttribute('aria-pressed',x===l);$('err').textContent='';$('stat').textContent='';draw();finish();try{localStorage.setItem('lang',l)}catch{}};
 for(const x in D)$('lang-'+x).onclick=()=>setLang(x);
 let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch{}
-setLang(D[saved]?saved:'en');
+setLang(D[saved]?saved:'en');load();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
