@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Islombek Qahhorov ads</title>
-<meta name="claude:search" content="Personal website and landing page of a Meta and Google Ads targeting specialist in Tashkent. Visitors watch a crowd narrow down to likely buyers, read services and projects, see the logos of brands worked with, read six client case studies with results, estimate ad returns in a calculator and prepare a message. Dark page with blue and coral colour fields, in Uzbek, Russian and English. Also a portfolio or agency-style site.">
+<meta name="claude:search" content="Personal website and landing page of a Meta and Google Ads targeting specialist in Tashkent. Visitors watch a crowd narrow down to likely buyers, read services and projects, see the logos of brands worked with, read six client case studies with results, estimate ad returns in a calculator and go to a page for booking a call. Dark page with blue and coral colour fields, in Uzbek, Russian and English. Also a portfolio or agency-style site.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap">
 <style>
 /* One dark palette in every theme. Blue = Meta, coral = Google. */
@@ -64,7 +64,7 @@ h1{font-size:clamp(36px,5vw,60px)}
   <div>
     <h1 data-t="h1">I run Meta and Google ads that bring in customers</h1>
     <div class="sum"><div><b data-t="e0">47,000+</b><span data-t="e1">leads and direct messages</span></div><div><b data-t="e2">$53,000+</b><span data-t="e3">ad budget managed</span></div></div>
-    <div class="acts"><a class="btn" href="#contact" data-t="cta">Tell me about your business</a><a class="btn ghost" href="#case" data-t="cta2">See a client result</a></div>
+    <div class="acts"><a class="btn" href="apply/" data-t="cta">Book a call</a><a class="btn ghost" href="#case" data-t="cta2">See a client result</a></div>
   </div>
   <div class="crowd">
     <canvas id="crowd" role="img" aria-label="A crowd of small figures. As targeting narrows, the people most likely to buy move to the centre."></canvas>
@@ -249,66 +249,25 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--coral);curs
 <style>
 #contact{background:var(--blue);color:#fff}
 #contact .lead{color:#fff}
-.card{max-width:680px;margin:40px auto 0;background:#08090d;border-radius:28px;padding:clamp(22px,5vw,48px)}
-#contact h2,#contact .lead{text-align:center;margin-inline:auto}
-.card label{display:flex;justify-content:space-between;gap:12px;font-weight:500;margin-bottom:8px}
-.card input:not([type=range]),.card select,.card textarea{width:100%;min-height:54px;padding:13px 16px;border:1px solid #3a4054;border-radius:14px;background:var(--panel);color:var(--ink);font:16px/1.4 Onest,sans-serif;margin-bottom:20px}
-.card ::placeholder{color:#8a91a6}
-.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:14px;margin:-4px 0 26px}
-.card .btn{width:100%;min-height:60px;font-size:18px;gap:10px;flex-wrap:wrap}
-.btn[disabled]{opacity:.6;cursor:wait}
-#stat{margin-top:14px;text-align:center;color:var(--soft)}#stat:empty{display:none}
-#done{text-align:center}#done:focus{outline:none}
-#done svg{display:block;margin:0 auto 22px}
-#done h3{font-size:clamp(28px,4vw,36px);letter-spacing:-.02em}
-#done p{margin-top:12px;font-size:18px;color:var(--soft)}
-#done hr{border:0;border-top:1px solid #343a4c;margin:30px 0}
-#done hr+p{color:var(--ink);margin:0 0 20px}
-#done .btn+.btn{margin-top:12px}
-.call{background:var(--coral);border-color:var(--coral)}.call:hover{background:#fff;border-color:#fff}.call span{white-space:nowrap}
-.again{min-height:48px;margin-top:16px;border:0;background:none;color:var(--soft);font:500 16px Onest,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#contact .in{text-align:center}#contact .lead{margin-inline:auto}
+#contact .acts{justify-content:center}#contact .btn{min-height:58px;font-size:18px}#contact .ghost{border-color:#fff}
+#contact .alt{margin-top:26px}#contact .alt a{color:#fff;font-weight:700;display:inline-block;padding:10px 0;white-space:nowrap}
 footer{padding:28px max(5vw,18px);color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}footer a{color:var(--ink)}
 </style>
 <section class="band" id="contact"><div class="in">
-  <h2 data-t="k0">Tell me about your business</h2>
-  <p class="lead" data-t="k1">Answer a few short questions. I’ll read them before I reply.</p>
-  <div class="card">
-    <form id="brief" novalidate>
-      <label for="who" data-t="k2">Your name</label><input id="who" autocomplete="name">
-      <label for="phone" data-t="k8">Phone number</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+998 90 123 45 67">
-      <label for="biz" data-t="k3">What do you sell?</label><input id="biz">
-      <label for="chan" data-t="k4">Which ads do you need?</label>
-      <select id="chan"><option value="0" data-t="o0">Meta and Google</option><option value="1" data-t="o1">Meta ads</option><option value="2" data-t="o2">Google ads</option><option value="3" data-t="o3">Not sure yet</option></select>
-      <label for="goal" data-t="k5">What result do you want?</label><textarea id="goal" rows="3"></textarea>
-      <label for="budget"><span data-t="c2">Monthly ad budget</span><output id="budget-o"></output></label><input type="range" id="budget" min="0" max="3000" step="100" value="500">
-      <div class="ends" aria-hidden="true"><span>$0</span><span data-t="y1">$1,000</span><span data-t="y2">$2,000</span><span data-t="y3">$3,000+</span></div>
-      <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
-      <button class="btn" id="send" type="submit" hidden data-t="k9">Send application</button><a class="btn" id="tg" target="_blank" rel="noopener" data-t="k7">Send in Telegram</a>
-      <p id="stat" role="status"></p>
-    </form>
-    <div id="done" tabindex="-1" hidden>
-      <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#ff7657"/><path d="m24 39 10 10 19-21" fill="none" stroke="#08090d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <h3 data-t="y4">Application sent</h3><p id="back"></p><hr>
-      <p data-t="y5">Don’t want to wait? Call me or write in Telegram.</p>
-      <a class="btn call" href="tel:+998996336585"><b data-t="y6">Call</b><span>+998 99 633 65 85</span></a>
-      <a class="btn ghost" id="tg2" target="_blank" rel="noopener" data-t="y7">Write in Telegram</a>
-      <button class="again" id="again" data-t="y8">Send another application</button>
-    </div>
-  </div>
+  <h2 data-t="k0">Book a call with me</h2>
+  <p class="lead" data-t="k1">Tell me briefly about your business and choose a time that suits you.</p>
+  <div class="acts"><a class="btn" href="apply/" data-t="k9">Book a call</a><a class="btn ghost" href="https://t.me/islombekqahhor" target="_blank" rel="noopener" data-t="y7">Write in Telegram</a></div>
+  <p class="alt"><a href="tel:+998996336585">+998 99 633 65 85</a></p>
 </div></section>
 </main>
 <footer><div class="in"><span data-t="f0">Islombek Qahhorov, Meta and Google ads, Tashkent</span><a href="https://t.me/islombekqahhor">Telegram: @islombekqahhor</a><a href="#top" data-t="f1">Back to top</a></div></footer>
 
 <script>
 {
-/* ---- Your contact: put your Telegram username here, without @ ---- */
-const TELEGRAM = "islombekqahhor";
-/* ---- Lead receiver: paste the Supabase function address here, e.g. https://xxxx.supabase.co/functions/v1/site-lead
-        While it is empty, the button opens Telegram with the message ready. ---- */
-const LEAD_URL = "https://bmkyfzcdmxcjbuzuatqi.supabase.co/functions/v1/site-lead";
 
 const $=i=>document.getElementById(i);
-const UZ={y1:"$1 000",y2:"$2 000",y3:"$3 000+",y4:"Ariza yuborildi",y5:"Kutishni xohlamaysizmi? Menga qo‘ng‘iroq qiling yoki Telegramda yozing.",y6:"Qo‘ng‘iroq qilish",y7:"Telegramda yozish",y8:"Yangi ariza qoldirish",
+const UZ={y7:"Telegramda yozish",
 e0:"47 000+",e1:"lid va direct yozishma",e2:"$53 000+",e3:"boshqarilgan reklama budjeti",
 zm0:"Birinchi oydayoq yangi o‘quvchilar",l5:"O‘quvchilar",l6:"Bitta o‘quvchi narxi",
 zj0:"Ta’lim konsalting kompaniyasi uchun lid reklamasi",zj4:"$0,72",
@@ -317,7 +276,7 @@ l1:"Sarflandi",l2:"Lidlar",l3:"Bitta lid narxi",zc0:"Yangi brend: noldan kuniga 
 b0:"Men ishlagan brendlar",n1:"Xizmatlar",n2:"Jarayon",n3:"Kalkulyator",n4:"Loyihalar",n5:"Aloqa",
 h1:"Mijoz olib keladigan Meta va Google reklamalarini yurgizaman",
 
-cta:"Biznesingiz haqida yozing",cta2:"Mijoz natijasini ko‘rish",s0:"Hamma",s1:"Qiziqqanlar",s2:"Olishga tayyorlar",
+cta:"Qo‘ng‘iroqqa yozilish",cta2:"Mijoz natijasini ko‘rish",s0:"Hamma",s1:"Qiziqqanlar",s2:"Olishga tayyorlar",
 v0:"Ikki kanal, ikki xil vazifa",v1:"Meta taklifingizni odamlar qidirishni boshlashidan oldin ko‘rsatadi. Google esa ularni aynan qidirayotgan paytda topadi.",
 a1:"Sizning biznesingiz",a2:"Sinov darsi",a3:"Yozilish",
 m0:"Meta reklama: Instagram va Facebook",m1:"Ko‘rganda xohlab qoladigan takliflar uchun: kurslar, sayohatlar, ilovalar, mahsulotlar.",m2:"Lid formalar va xabar kampaniyalari",m3:"Qiziqish bildirganlarga qayta reklama",m4:"Xaridorlaringizga o‘xshash auditoriyalar",m5:"Bir nechta Reels va Stories reklamasini solishtirib sinash",
@@ -326,9 +285,9 @@ x0:"E’tiborni tortadigan reklamalar",x1:"Ssenariy yozaman va vizuallarni tayyo
 p0:"Birga qanday ishlaymiz",p1:"Raqamlarni ko‘ramiz",p2:"Taklifingiz, foydangiz va sotuv jarayoningiz haqida gaplashamiz. Reklamangiz bo‘lsa, akkauntni ko‘rib chiqaman.",p3:"To‘g‘ri sozlaymiz",p4:"Pul sarflanishidan oldin piksel, konversiyalar, CRM, auditoriyalar va kalit so‘zlar tayyor bo‘ladi.",p5:"Kichik budjetda sinaymiz",p6:"Bir nechta reklama va auditoriya cheklangan budjetda ishlaydi. Kuchsizlari o‘chiriladi.",p7:"Sotayotganini kengaytiramiz",p8:"Budjet sotuv keltirayotgan reklamalarga o‘tadi. Siz xarajat, lidlar va bitta sotuv narxi bo‘yicha aniq hisobot olasiz.",
 c0:"Reklama budjetingiz qancha qaytarishi mumkin?",c1:"Boshlang‘ich raqamlar faqat misol. Ularni biznesingizga moslang.",c2:"Oylik reklama budjeti",c3:"Bitta lid narxi",c4:"Mijozga aylanadigan lidlar",c5:"O‘rtacha sotuv",c6:"oyiga lid",c7:"mijoz",c8:"bitta mijozga reklama xarajati",c9:"$1 reklamaga tushum",c10:"Reklama budjeti",c11:"Tushum",c12:"Bu taxminiy hisob, va’da emas. Mahsulot tannarxi va mening xizmat haqim kirmagan.",
 
-k0:"Biznesingiz haqida yozing",k1:"Bir nechta qisqa savolga javob bering, javob yozishdan oldin ularni o‘qib chiqaman.",k2:"Ismingiz",k3:"Nima sotasiz?",k4:"Qaysi reklama kerak?",k5:"Qanday natija xohlaysiz?",k7:"Telegramga yuborish",k8:"Telefon raqamingiz",k9:"Ariza yuborish",o0:"Meta va Google",o1:"Meta reklama",o2:"Google reklama",o3:"Hali bilmayman",
+k0:"Qo‘ng‘iroqqa yoziling",k1:"Biznesingiz haqida qisqacha yozing va qulay vaqtni tanlang.",k9:"Qo‘ng‘iroqqa yozilish",
 f0:"Islombek Qahhorov, Meta va Google reklama, Toshkent",f1:"Yuqoriga"};
-const RU={y1:"$1 000",y2:"$2 000",y3:"$3 000+",y4:"Заявка отправлена",y5:"Не хотите ждать? Позвоните мне или напишите в Telegram.",y6:"Позвонить",y7:"Написать в Telegram",y8:"Оставить новую заявку",
+const RU={y7:"Написать в Telegram",
 e0:"47 000+",e1:"заявок и сообщений в директ",e2:"$53 000+",e3:"рекламного бюджета в управлении",
 zm0:"Новые ученики уже в первый месяц",l5:"Ученики",l6:"Цена одного ученика",
 zj0:"Лид-реклама для образовательной консалтинговой компании",zj4:"$0,72",
@@ -337,7 +296,7 @@ l1:"Потрачено",l2:"Заявки",l3:"Цена заявки",zc0:"Нов
 b0:"Бренды, с которыми я работал",n1:"Услуги",n2:"Процесс",n3:"Калькулятор",n4:"Проекты",n5:"Контакты",
 h1:"Запускаю рекламу в Meta и Google, которая приводит клиентов",
 
-cta:"Рассказать о бизнесе",cta2:"Посмотреть результат клиента",s0:"Все",s1:"Интересуются",s2:"Готовы купить",
+cta:"Записаться на звонок",cta2:"Посмотреть результат клиента",s0:"Все",s1:"Интересуются",s2:"Готовы купить",
 v0:"Два канала, две разные задачи",v1:"Meta показывает ваше предложение людям ещё до того, как они начали искать. Google находит их в момент поиска.",
 a1:"Ваш бизнес",a2:"Пробный урок",a3:"Записаться",
 m0:"Реклама в Meta: Instagram и Facebook",m1:"Для предложений, которые хочется купить, как только увидишь: курсы, туры, приложения, товары.",m2:"Лид-формы и кампании на сообщения",m3:"Ретаргетинг на тех, кто уже проявил интерес",m4:"Аудитории, похожие на ваших покупателей",m5:"Сравнительные тесты нескольких Reels и Stories",
@@ -346,15 +305,12 @@ x0:"Реклама, на которой останавливаются",x1:"Пи
 p0:"Как мы работаем",p1:"Смотрим на цифры",p2:"Обсуждаем ваше предложение, маржу и процесс продаж. Если реклама уже идёт, я проверяю аккаунт.",p3:"Настраиваем как надо",p4:"Пиксель, конверсии, связь с CRM, аудитории и ключевые слова готовы до того, как потрачены первые деньги.",p5:"Тестируем на малом бюджете",p6:"Несколько объявлений и аудиторий работают с ограниченным бюджетом. Слабые отключаем.",p7:"Масштабируем то, что продаёт",p8:"Бюджет переходит к объявлениям, которые дают продажи. Вы получаете понятный отчёт: расходы, заявки и цена продажи.",
 c0:"Сколько может вернуть ваш рекламный бюджет?",c1:"Начальные цифры даны для примера. Подвиньте ползунки под свой бизнес.",c2:"Рекламный бюджет в месяц",c3:"Цена одной заявки",c4:"Заявки, ставшие клиентами",c5:"Средний чек",c6:"заявок в месяц",c7:"клиентов",c8:"расход на одного клиента",c9:"выручки на $1 рекламы",c10:"Рекламный бюджет",c11:"Выручка",c12:"Это оценка, а не обещание. Себестоимость и моя оплата не учтены.",
 
-k0:"Расскажите о своём бизнесе",k1:"Ответьте на несколько коротких вопросов, я прочитаю их перед ответом.",k2:"Ваше имя",k3:"Что вы продаёте?",k4:"Какая реклама нужна?",k5:"Какого результата вы хотите?",k7:"Отправить в Telegram",k8:"Номер телефона",k9:"Отправить заявку",o0:"Meta и Google",o1:"Реклама в Meta",o2:"Реклама в Google",o3:"Пока не знаю",
+k0:"Запишитесь на звонок",k1:"Коротко расскажите о бизнесе и выберите удобное время.",k9:"Записаться на звонок",
 f0:"Исломбек Каххоров, реклама в Meta и Google, Ташкент",f1:"Наверх"};
 const els=[...document.querySelectorAll('[data-t]')],EN={};els.forEach(e=>EN[e.dataset.t]=e.textContent);
-const JS={en:{say:["Show ads to everyone and most of the budget goes to people who will never buy.","Audiences and keywords bring forward the people who care about what you sell.","Sales data teaches the ads who your buyers are, so the budget goes to them first."],
- hi:"Hi Islombek!",me:"My name is ",sell:"I sell: ",need:"Ads I need: ",want:"The result I want: ",ph:"Phone: ",need1:"Please add a phone number so I can reach you.",go:"Sending…",back:n=>`I’ll contact you on ${n}.`,mon:" a month",bud:"Budget: ",fail:"It didn’t go through. Please send it in Telegram."},
-uz:{say:["Reklama hammaga ko‘rsatilsa, budjetning ko‘p qismi hech qachon sotib olmaydigan odamlarga ketadi.","Auditoriya va kalit so‘zlar mahsulotingizga qiziqadigan odamlarni ajratib beradi.","Sotuv ma’lumotlari reklamaga xaridoringiz kimligini o‘rgatadi, budjet avval ularga sarflanadi."],
- hi:"Salom, Islombek!",me:"Ismim ",sell:"Sotadigan mahsulotim: ",need:"Kerakli reklama: ",want:"Xohlagan natijam: ",ph:"Telefon: ",need1:"Bog‘lana olishim uchun telefon raqamingizni yozing.",go:"Yuborilmoqda…",back:n=>`${n} raqami orqali siz bilan bog‘lanaman.`,mon:" oyiga",bud:"Budjet: ",fail:"Yuborilmadi. Iltimos, Telegram orqali yuboring."},
-ru:{say:["Если показывать рекламу всем, большая часть бюджета уйдёт на людей, которые никогда не купят.","Аудитории и ключевые слова выделяют тех, кому интересен ваш продукт.","Данные о продажах подсказывают рекламе, кто ваш покупатель, и бюджет идёт в первую очередь на таких людей."],
- hi:"Здравствуйте, Исломбек!",me:"Меня зовут ",sell:"Я продаю: ",need:"Нужная реклама: ",want:"Желаемый результат: ",ph:"Телефон: ",need1:"Укажите номер телефона, чтобы я мог с вами связаться.",go:"Отправляю…",back:n=>`Свяжусь с вами по номеру ${n}.`,mon:" в месяц",bud:"Бюджет: ",fail:"Не отправилось. Пожалуйста, напишите в Telegram."}};
+const JS={en:{say:["Show ads to everyone and most of the budget goes to people who will never buy.","Audiences and keywords bring forward the people who care about what you sell.","Sales data teaches the ads who your buyers are, so the budget goes to them first."],fail:"It didn’t go through. Please send it in Telegram."},
+uz:{say:["Reklama hammaga ko‘rsatilsa, budjetning ko‘p qismi hech qachon sotib olmaydigan odamlarga ketadi.","Auditoriya va kalit so‘zlar mahsulotingizga qiziqadigan odamlarni ajratib beradi.","Sotuv ma’lumotlari reklamaga xaridoringiz kimligini o‘rgatadi, budjet avval ularga sarflanadi."],fail:"Yuborilmadi. Iltimos, Telegram orqali yuboring."},
+ru:{say:["Если показывать рекламу всем, большая часть бюджета уйдёт на людей, которые никогда не купят.","Аудитории и ключевые слова выделяют тех, кому интересен ваш продукт.","Данные о продажах подсказывают рекламе, кто ваш покупатель, и бюджет идёт в первую очередь на таких людей."],fail:"Не отправилось. Пожалуйста, напишите в Telegram."}};
 const DICT={uz:UZ,ru:RU,en:EN};
 let lang='en',st=2;
 
@@ -386,29 +342,9 @@ const calc=()=>{const s=+$('spend').value,c=+$('cpl').value,r=+$('rate').value,a
   $('b-s').textContent=usd(s);$('b-r').textContent=usd(rev);$('bar-s').style.width=s/top*100+'%';$('bar-r').style.width=rev/top*100+'%'};
 ['spend','cpl','rate','sale'].forEach(i=>$(i).addEventListener('input',calc));
 
-/* Application form */
-let failed=false,sentTo='';
-const val=i=>$(i).value.trim();
-const budget=()=>{const n=+$('budget').value,t=n.toLocaleString('en-US');return '$'+(lang==='en'?t:t.replace(',','\u00a0'))+(n>=3000?'+':'')};
-const write=()=>{const t=JS[lang],ads=$('chan').selectedOptions[0].textContent;
-  $('budget-o').textContent=budget();
-  const m=[t.hi+(val('who')?' '+t.me+val('who')+'.':''),val('phone')&&t.ph+val('phone'),val('biz')&&t.sell+val('biz'),t.need+ads,t.bud+budget()+t.mon,val('goal')&&t.want+val('goal')].filter(Boolean).join('\n');
-  $('send').hidden=!LEAD_URL;$('tg').hidden=!!LEAD_URL&&!failed;
-  $('tg').href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent(m);$('tg2').href='https://t.me/'+TELEGRAM;
-  $('back').textContent=t.back(sentTo)};
-$('brief').addEventListener('input',()=>{$('stat').textContent='';write()});$('brief').addEventListener('change',write);
-$('brief').addEventListener('submit',async e=>{e.preventDefault();if(!LEAD_URL||$('send').disabled)return;const t=JS[lang];
-  if(val('phone').replace(/\D/g,'').length<9){$('stat').textContent=t.need1;$('phone').focus();return}
-  $('send').disabled=true;$('stat').textContent=t.go;
-  try{const q=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:val('who'),phone:val('phone'),business:val('biz'),ads:$('chan').selectedOptions[0].textContent+', '+budget()+t.mon,goal:val('goal'),lang,website:val('website')})});
-    if(!q.ok)throw 0;failed=false;sentTo=val('phone');$('brief').reset();$('stat').textContent='';write();$('brief').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})}
-  catch{failed=true;write();$('stat').textContent=JS[lang].fail}
-  $('send').disabled=false});
-$('again').onclick=()=>{$('done').hidden=true;$('brief').hidden=false;$('who').focus()};
-
 /* Language */
 const setLang=l=>{lang=l;document.documentElement.lang=l;const D=DICT[l];els.forEach(e=>e.textContent=D[e.dataset.t]??EN[e.dataset.t]);
-  for(const x in DICT)$('lang-'+x).setAttribute('aria-pressed',x===l);$('say').textContent=JS[l].say[st];write();try{localStorage.setItem('lang',l)}catch{}};
+  for(const x in DICT)$('lang-'+x).setAttribute('aria-pressed',x===l);$('say').textContent=JS[l].say[st];try{localStorage.setItem('lang',l)}catch{}};
 for(const x in DICT)$('lang-'+x).onclick=()=>setLang(x);
 let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch{}
 setLang(DICT[saved]?saved:'en');calc();paint();go(2);
