@@ -77,7 +77,7 @@ input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--coral)}
 #done{text-align:center;max-width:560px;margin:auto;padding:clamp(32px,6vw,64px) 22px}#done:focus{outline:none}
 #done svg{display:block;margin:0 auto 22px}#done h2{font-size:clamp(28px,4vw,38px)}
 #done p{color:var(--soft);font-size:18px;margin-top:12px}#when{color:var(--ink)!important;font-weight:700}
-#done hr{border:0;border-top:1px solid #343a4c;margin:28px 0}#done .btn{margin-top:12px}#done .btn span{white-space:nowrap}
+#done hr{border:0;border-top:1px solid #343a4c;margin:28px 0}#done .btn{margin-top:12px}.link{display:inline-block;margin:14px 0 8px;padding:8px 0;color:var(--sky);font-size:clamp(17px,4.6vw,22px);font-weight:700;overflow-wrap:anywhere}
 footer{border-top:1px solid #2b2f3d;color:var(--soft);padding-block:26px}footer a{color:var(--ink)}
 </style>
 <div class="in"><div class="card">
@@ -111,9 +111,10 @@ footer{border-top:1px solid #2b2f3d;color:var(--soft);padding-block:26px}footer 
   <div id="done" tabindex="-1" hidden>
     <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="#ff7657"/><path d="m24 39 10 10 19-21" fill="none" stroke="#08090d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h2 data-t="d">You’re booked in</h2><p id="when"></p><p id="back"></p><hr>
-    <p data-t="w">Don’t want to wait? Call me or write in Telegram.</p>
-    <a class="btn" href="tel:+998996336585"><b data-t="cl">Call</b><span>+998 99 633 65 85</span></a>
-    <a class="btn ghost" href="https://t.me/islombekqahhor" target="_blank" rel="noopener" data-t="wt">Write in Telegram</a>
+    <div id="online" hidden><p data-t="w">This is your Google Meet link. Open it at the time you picked.</p>
+      <a class="link" id="meet" target="_blank" rel="noopener"></a>
+      <a class="btn" id="bot" target="_blank" rel="noopener" data-t="cl">Get the link in Telegram</a></div>
+    <a class="btn ghost" href="https://t.me/islombekqahhor" target="_blank" rel="noopener" data-t="wt">Message Islombek</a>
   </div>
 </div></div>
 </main>
@@ -128,12 +129,12 @@ const HOURS=["10:00","11:00","12:00","14:00","15:00","16:00","17:00","18:00"], C
 
 const $=i=>document.getElementById(i),v=i=>$(i).value.trim(),els=[...document.querySelectorAll('[data-t]')],en={};els.forEach(e=>en[e.dataset.t]=e.textContent);
 const D={en,
-uz:{h:"Meta va Google reklamangizga bepul audit",p:"Mijozlarga 47 000+ lid va direct yozishma",s1:"Ma’lumotlaringiz",s2:"Vaqtni tanlash",a:"Bepul auditga yozilish",b:"Google Meet’da uchrashib, reklamangizni ko‘rib chiqamiz va nimani tuzatish kerakligini aniqlaymiz. Reklamangiz hali bo‘lmasa, birinchisini rejalashtiramiz.",f1:"Ismingiz",f2:"Telefon raqamingiz",f3:"Nima sotasiz?",f4:"Qaysi reklama kerak?",f5:"Oylik reklama budjeti",o0:"Meta va Google",o1:"Meta reklama",o2:"Google reklama",o3:"Hali bilmayman",e1:"$1 000",e2:"$2 000",e3:"$3 000+",n:"Davom etish",c:"Qachon uchrashamiz?",tz:"Google Meet’da onlayn. Vaqtlar Toshkent bo‘yicha.",g:"Auditga yozilish",k:"Telegramga yuborish",lk:"Avval ma’lumotlaringizni yozing, keyin vaqtni tanlang.",d:"Auditga yozildingiz",w:"Kutishni xohlamaysizmi? Menga qo‘ng‘iroq qiling yoki Telegramda yozing.",cl:"Qo‘ng‘iroq qilish",wt:"Telegramda yozish",bk:"Saytga qaytish"},
-ru:{h:"Бесплатный аудит вашей рекламы в Meta и Google",p:"47 000+ заявок и сообщений в директ для клиентов",s1:"Ваши данные",s2:"Выбор времени",a:"Запись на бесплатный аудит",b:"Встретимся в Google Meet, разберём вашу рекламу и найдём, что исправить. Рекламы ещё нет? Спланируем первую.",f1:"Ваше имя",f2:"Номер телефона",f3:"Что вы продаёте?",f4:"Какая реклама нужна?",f5:"Рекламный бюджет в месяц",o0:"Meta и Google",o1:"Реклама в Meta",o2:"Реклама в Google",o3:"Пока не знаю",e1:"$1 000",e2:"$2 000",e3:"$3 000+",n:"Продолжить",c:"Когда встретимся?",tz:"Онлайн в Google Meet. Время по Ташкенту (UTC+5).",g:"Записаться на аудит",k:"Отправить в Telegram",lk:"Сначала заполните данные, затем выберите время.",d:"Вы записаны на аудит",w:"Не хотите ждать? Позвоните мне или напишите в Telegram.",cl:"Позвонить",wt:"Написать в Telegram",bk:"Вернуться на сайт"}};
+uz:{h:"Meta va Google reklamangizga bepul audit",p:"Mijozlarga 47 000+ lid va direct yozishma",s1:"Ma’lumotlaringiz",s2:"Vaqtni tanlash",a:"Bepul auditga yozilish",b:"Google Meet’da uchrashib, reklamangizni ko‘rib chiqamiz va nimani tuzatish kerakligini aniqlaymiz. Reklamangiz hali bo‘lmasa, birinchisini rejalashtiramiz.",f1:"Ismingiz",f2:"Telefon raqamingiz",f3:"Nima sotasiz?",f4:"Qaysi reklama kerak?",f5:"Oylik reklama budjeti",o0:"Meta va Google",o1:"Meta reklama",o2:"Google reklama",o3:"Hali bilmayman",e1:"$1 000",e2:"$2 000",e3:"$3 000+",n:"Davom etish",c:"Qachon uchrashamiz?",tz:"Google Meet’da onlayn. Vaqtlar Toshkent bo‘yicha.",g:"Auditga yozilish",k:"Telegramga yuborish",lk:"Avval ma’lumotlaringizni yozing, keyin vaqtni tanlang.",d:"Auditga yozildingiz",w:"Bu sizning Google Meet havolangiz. Tanlagan vaqtingizda oching.",cl:"Havolani Telegramda olish",wt:"Islombekka yozish",bk:"Saytga qaytish"},
+ru:{h:"Бесплатный аудит вашей рекламы в Meta и Google",p:"47 000+ заявок и сообщений в директ для клиентов",s1:"Ваши данные",s2:"Выбор времени",a:"Запись на бесплатный аудит",b:"Встретимся в Google Meet, разберём вашу рекламу и найдём, что исправить. Рекламы ещё нет? Спланируем первую.",f1:"Ваше имя",f2:"Номер телефона",f3:"Что вы продаёте?",f4:"Какая реклама нужна?",f5:"Рекламный бюджет в месяц",o0:"Meta и Google",o1:"Реклама в Meta",o2:"Реклама в Google",o3:"Пока не знаю",e1:"$1 000",e2:"$2 000",e3:"$3 000+",n:"Продолжить",c:"Когда встретимся?",tz:"Онлайн в Google Meet. Время по Ташкенту (UTC+5).",g:"Записаться на аудит",k:"Отправить в Telegram",lk:"Сначала заполните данные, затем выберите время.",d:"Вы записаны на аудит",w:"Это ваша ссылка на Google Meet. Откройте её в выбранное время.",cl:"Получить ссылку в Telegram",wt:"Написать Исломбеку",bk:"Вернуться на сайт"}};
 const J={
-en:{mo:"January February March April May June July August September October November December".split(" "),wd:"Mon Tue Wed Thu Fri Sat Sun".split(" "),day:(d,m)=>`${d} ${J.en.mo[m]}`,name:"Please write your name.",ph:"Please check your phone number.",go:"Sending…",fail:"It didn’t go through. Please send it in Telegram.",back:n=>`I’ll contact you on ${n}, confirm the time and send the Google Meet link.`,mon:" a month",msg:"Hi Islombek! I’d like to book a free audit."},
-uz:{mo:"yanvar fevral mart aprel may iyun iyul avgust sentyabr oktyabr noyabr dekabr".split(" "),wd:"Du Se Ch Pa Ju Sh Ya".split(" "),day:(d,m)=>`${d}-${J.uz.mo[m]}`,name:"Ismingizni yozing.",ph:"Telefon raqamingizni tekshiring.",go:"Yuborilmoqda…",fail:"Yuborilmadi. Iltimos, Telegram orqali yuboring.",back:n=>`${n} raqami orqali bog‘lanib, vaqtni tasdiqlayman va Google Meet havolasini yuboraman.`,mon:" oyiga",msg:"Salom, Islombek! Bepul auditga yozilmoqchiman."},
-ru:{mo:"январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split(" "),ge:"января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "),wd:"Пн Вт Ср Чт Пт Сб Вс".split(" "),day:(d,m)=>`${d} ${J.ru.ge[m]}`,name:"Напишите ваше имя.",ph:"Проверьте номер телефона.",go:"Отправляю…",fail:"Не отправилось. Пожалуйста, отправьте в Telegram.",back:n=>`Свяжусь с вами по номеру ${n}, подтвержу время и отправлю ссылку на Google Meet.`,mon:" в месяц",msg:"Здравствуйте, Исломбек! Хочу записаться на бесплатный аудит."}};
+en:{mo:"January February March April May June July August September October November December".split(" "),wd:"Mon Tue Wed Thu Fri Sat Sun".split(" "),day:(d,m)=>`${d} ${J.en.mo[m]}`,name:"Please write your name.",ph:"Please check your phone number.",go:"Sending…",fail:"It didn’t go through. Please send it in Telegram.",back:"I’ll contact you and send the Google Meet link.",busy:"That time has just been taken. Please pick another one.",mon:" a month",msg:"Hi Islombek! I’d like to book a free audit."},
+uz:{mo:"yanvar fevral mart aprel may iyun iyul avgust sentyabr oktyabr noyabr dekabr".split(" "),wd:"Du Se Ch Pa Ju Sh Ya".split(" "),day:(d,m)=>`${d}-${J.uz.mo[m]}`,name:"Ismingizni yozing.",ph:"Telefon raqamingizni tekshiring.",go:"Yuborilmoqda…",fail:"Yuborilmadi. Iltimos, Telegram orqali yuboring.",back:"Siz bilan bog‘lanib, Google Meet havolasini yuboraman.",busy:"Bu vaqt hozirgina band bo‘ldi. Boshqa vaqtni tanlang.",mon:" oyiga",msg:"Salom, Islombek! Bepul auditga yozilmoqchiman."},
+ru:{mo:"январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split(" "),ge:"января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "),wd:"Пн Вт Ср Чт Пт Сб Вс".split(" "),day:(d,m)=>`${d} ${J.ru.ge[m]}`,name:"Напишите ваше имя.",ph:"Проверьте номер телефона.",go:"Отправляю…",fail:"Не отправилось. Пожалуйста, отправьте в Telegram.",back:"Свяжусь с вами и отправлю ссылку на Google Meet.",busy:"Это время только что заняли. Выберите другое.",mon:" в месяц",msg:"Здравствуйте, Исломбек! Хочу записаться на бесплатный аудит."}};
 let lang='en',date=null,time='',failed=false,open=false;
 /* Dates are whole Tashkent days kept as UTC midnights */
 const [ty,tm,td]=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tashkent',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
@@ -153,7 +154,7 @@ const draw=()=>{const t=J[lang],[y,m]=view,first=Date.UTC(y,m,1),pad=(new Date(f
   const ready=open&&!!date&&!!time,tgOn=!LEAD_URL||failed;
   $('send').hidden=!LEAD_URL&&ready;if(!busy)$('send').disabled=!ready;$('tg').hidden=!(ready&&tgOn);
   if(ready)$('tg').href='https://t.me/'+TELEGRAM+'?text='+encodeURIComponent([t.msg,v('who')+', '+v('phone'),v('biz'),ads(),nice(date,lang)+', '+time].filter(Boolean).join('\n'))};
-let busy=false;
+let busy=false,meet='',bot='';
 $('grid').onclick=e=>{const b=e.target.closest('[data-x]');if(b&&!b.disabled){date=+b.dataset.x;time='';draw();$('grid').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});$('slots').scrollIntoView({block:'nearest',behavior:'smooth'})}};
 $('times').onclick=e=>{const b=e.target.closest('[data-h]');if(b){time=b.dataset.h;draw();$('times').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})}};
 const move=k=>{const d=new Date(Date.UTC(view[0],view[1]+k,1));view=[d.getUTCFullYear(),d.getUTCMonth()];draw()};
@@ -165,11 +166,13 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const bad=check();$('err
 $('f').addEventListener('input',()=>{$('err').textContent='';if(open&&check())step(false);else draw()});
 $('send').onclick=async()=>{const t=J[lang];if(check()||!date||!time||busy)return;busy=true;$('send').disabled=true;$('stat').textContent=t.go;
   const wd=["yakshanba","dushanba","seshanba","chorshanba","payshanba","juma","shanba"][new Date(date).getUTCDay()];
-  try{const q=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('who'),phone:v('phone'),business:v('biz'),ads:ads(),goal:'bepul audit (Google Meet)\nVaqt: '+nice(date,'uz')+', '+wd+', '+time+' (Toshkent)',lang,website:v('website')})});
-    if(!q.ok)throw 0;failed=false;$('stat').textContent='';$('flow').hidden=true;$('steps').hidden=true;$('done').hidden=false;finish();$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})}
+  try{const q=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('who'),phone:v('phone'),business:v('biz'),ads:ads(),goal:'bepul audit (Google Meet)\nVaqt: '+nice(date,'uz')+', '+wd+', '+time+' (Toshkent)',lang,website:v('website'),start:new Date(date).toISOString().slice(0,10)+'T'+time+':00+05:00'})});
+    if(q.status===409){time='';busy=false;draw();$('stat').textContent=J[lang].busy;return}
+    if(!q.ok)throw 0;const a=await q.json().catch(()=>({}));meet=/^https:\/\/meet\.google\.com\/[a-z-]+$/.test(a.meet||'')?a.meet:'';bot=/^\w+$/.test(a.bot||'')?a.bot:'';failed=false;$('stat').textContent='';$('flow').hidden=true;$('steps').hidden=true;$('done').hidden=false;finish();$('done').focus({preventScroll:true});$('done').scrollIntoView({block:'center'})}
   catch{failed=true;$('stat').textContent=J[lang].fail}
   busy=false;draw()};
-const finish=()=>{$('when').textContent=date?nice(date,lang)+', '+time:'';$('back').textContent=J[lang].back(v('phone'))};
+const finish=()=>{$('when').textContent=date?nice(date,lang)+', '+time:'';$('back').hidden=!!meet;$('back').textContent=J[lang].back;$('online').hidden=!meet;
+  if(meet){$('meet').href=meet;$('meet').textContent=meet.slice(8);$('bot').hidden=!bot;$('bot').href='https://t.me/'+bot+'?start='+meet.slice(24)+'_'+new Date(date).toISOString().slice(0,10).replace(/-/g,'')+time.replace(':','')+'_'+lang}};
 const setLang=l=>{lang=l;document.documentElement.lang=l;els.forEach(e=>e.textContent=D[l][e.dataset.t]??en[e.dataset.t]);for(const x in D)$('lang-'+x).setAttribute('aria-pressed',x===l);$('err').textContent='';$('stat').textContent='';draw();finish();try{localStorage.setItem('lang',l)}catch{}};
 for(const x in D)$('lang-'+x).onclick=()=>setLang(x);
 let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch{}
